@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECURITÉ+ | Gestion des incidents</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #d9efff;
+    color: #183454;
+}
+
+/* MENU LATERAL */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #092c55;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    font-size: 30px;
+}
+
+.logo h2 {
+    font-size: 20px;
+}
+
+.menu-title {
+    color: #8fb9df;
+    font-size: 11px;
+    margin: 20px 10px;
+}
+
+.menu {
+    display: block;
+    text-decoration: none;
+    color: #d5e8fa;
+    padding: 15px 12px;
+    margin-bottom: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.menu:hover,
+.menu.active {
+    background: #2587d1;
+    color: white;
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    font-size: 12px;
+    line-height: 25px;
+}
+
+/* CONTENU PRINCIPAL */
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+header {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-left: 5px solid #1684ce;
+}
+
+header h1 {
+    font-size: 23px;
+    color: #092c55;
+}
+
+header p {
+    color: #73869a;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.admin {
+    background: #e4f3ff;
+    color: #12558e;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #092c55;
+}
+
+/* STATISTIQUES */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 23px;
+    background: white;
+    border-radius: 10px;
+    border-bottom: 4px solid #1684ce;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #6d8095;
+    margin: 12px 0;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #092c55;
+}
+
+.stat-icon {
+    font-size: 25px;
+}
+
+.attente {
+    border-color: #f0a52b;
+}
+
+.cours {
+    border-color: #1684ce;
+}
+
+.traite {
+    border-color: #22a477;
+}
+
+/* FORMULAIRES */
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-header h2 {
+    color: #092c55;
+    font-size: 19px;
+}
+
+.card-header p {
+    color: #8090a1;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #193c60;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+input, select, textarea {
+    padding: 13px;
+    border: 1px solid #d2e0ed;
+    border-radius: 6px;
+    background: #fbfdff;
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #1684ce;
+}
+
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+/* BOUTONS */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 13px 17px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: #0865a8;
+    color: white;
+    margin-top: 22px;
+}
+
+.btn-primary:hover {
+    background: #092c55;
+}
+
+.btn-secondary {
+    background: #e6f1fb;
+    color: #14598e;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background: #c9e5fa;
+}
+
+/* RECHERCHE */
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.search-grid .btn-secondary {
+    margin: 0;
+}
+
+/* TABLEAU */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #e3f2ff;
+}
+
+th {
+    color: #092c55;
+    font-size: 12px;
+    padding: 15px 10px;
+    text-align: left;
+}
+
+td {
+    padding: 14px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #e8eef5;
+    max-width: 190px;
+    overflow-wrap: anywhere;
+}
+
+.status-select {
+    padding: 7px;
+    font-size: 11px;
+    width: 120px;
+}
+
+.btn-delete {
+    background: #ffe4e4;
+    color: #b52c2c;
+    padding: 9px;
+}
+
+.btn-delete:hover {
+    background: #ffcaca;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #8090a1;
+}
+
+.empty span {
+    font-size: 30px;
+}
+
+.empty p {
+    margin-top: 10px;
+}
+
+.counter {
+    background: #e2f2ff;
+    color: #1264a3;
+    padding: 9px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #71869c;
+    padding: 25px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .form-grid,
+    .stats,
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <span>🛡️</span>
+        <h2>SECURITÉ+</h2>
+    </div>
+
+    <p class="menu-title">MENU PRINCIPAL</p>
+
+    <a href="#accueil" class="menu active">🏠 Tableau de bord</a>
+    <a href="#formulaire" class="menu">📝 Signaler un incident</a>
+    <a href="#liste" class="menu">📋 Liste des incidents</a>
+    <a href="#recherche" class="menu">🔎 Rechercher</a>
+    <a href="#statistiques" class="menu">📊 Statistiques</a>
+
+    <div class="sidebar-footer">
+        <p>SECURITÉ+ © 2026</p>
+        <small>Gestion des incidents sécuritaires</small>
+    </div>
+</div>
+
+<main class="main">
+
+<header>
+    <div>
+        <h1>Plateforme de signalement</h1>
+        <p>Bienvenue sur votre espace de gestion des incidents.</p>
+    </div>
+    <div class="admin">👤 Administrateur</div>
+</header>
+
+<section id="accueil">
+    <h2 class="section-title">Tableau de bord</h2>
+
+    <div class="stats" id="statistiques">
+
+        <div class="stat-card total">
+            <div class="stat-icon">📁</div>
+            <p>Total des signalements</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat-card attente">
+            <div class="stat-icon">⏳</div>
+            <p>Signalements en attente</p>
+            <h2 id="attente">0</h2>
+        </div>
+
+        <div class="stat-card cours">
+            <div class="stat-icon">🔄</div>
+            <p>Signalements en cours</p>
+            <h2 id="cours">0</h2>
+        </div>
+
+        <div class="stat-card traite">
+            <div class="stat-icon">✅</div>
+            <p>Signalements traités</p>
+            <h2 id="traite">0</h2>
+        </div>
+
+    </div>
+</section>
+
+<section class="card" id="formulaire">
+
+    <div class="card-header">
+        <div>
+            <h2>📝 Enregistrer un signalement</h2>
+            <p>Remplissez les informations relatives à l'incident.</p>
+        </div>
+    </div>
+
+    <form id="incidentForm">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Nom du déclarant *</label>
+                <input type="text" id="declarant"
+                       placeholder="Entrez le nom complet" required>
+            </div>
+
+            <div class="form-group">
+                <label>Commune concernée *</label>
+                <input type="text" id="commune"
+                       placeholder="Ex : Gombe, Ngaliema..." required>
+            </div>
+
+            <div class="form-group">
+                <label>Quartier concerné *</label>
+                <input type="text" id="quartier"
+                       placeholder="Nom du quartier" required>
+            </div>
+
+            <div class="form-group">
+                <label>Type d'incident *</label>
+                <select id="type" required>
+                    <option value="">-- Choisir un incident --</option>
+                    <option>Vol</option>
+                    <option>Agression</option>
+                    <option>Disparition</option>
+                    <option>Accident</option>
+                    <option>Incident</option>
+                    <option>Autre incident</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date de l'incident *</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Statut du signalement</label>
+                <select id="statut">
+                    <option>En attente</option>
+                    <option>En cours</option>
+                    <option>Traité</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>Description de l'incident *</label>
+                <textarea id="description"
+                    placeholder="Décrivez les circonstances de l'incident..."
+                    required></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-primary">
+            ➕ Enregistrer le signalement
+        </button>
+
+        <button type="reset" class="btn-secondary">
+            Effacer
+        </button>
+
+    </form>
+</section>
+
+<section class="card" id="recherche">
+
+    <div class="card-header">
+        <div>
+            <h2>🔎 Recherche des incidents</h2>
+            <p>Filtrez les signalements selon vos critères.</p>
+        </div>
+    </div>
+
+    <div class="search-grid">
+
+        <div class="form-group">
+            <label>Rechercher par commune</label>
+            <input type="search" id="filtreCommune"
+                   placeholder="Nom de la commune">
+        </div>
+
+        <div class="form-group">
+            <label>Type d'incident</label>
+            <select id="filtreType">
+                <option value="">Toutes les catégories</option>
+                <option>Vol</option>
+                <option>Agression</option>
+                <option>Disparition</option>
+                <option>Accident</option>
+                <option>Incident</option>
+                <option>Autre incident</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Statut du signalement</label>
+            <select id="filtreStatut">
+                <option value="">Tous les statuts</option>
+                <option>En attente</option>
+                <option>En cours</option>
+                <option>Traité</option>
+            </select>
+        </div>
+
+        <button type="button" id="resetFilters" class="btn-secondary">
+            Réinitialiser
+        </button>
+
+    </div>
+</section>
+
+<section class="card" id="liste">
+
+    <div class="card-header">
+        <div>
+            <h2>📋 Liste des incidents signalés</h2>
+            <p>Consultez et gérez les signalements enregistrés.</p>
+        </div>
+        <span class="counter" id="counter">0 signalement(s)</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Déclarant</th>
+                    <th>Commune</th>
+                    <th>Quartier</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="incidentList"></tbody>
+        </table>
+
+        <div id="emptyMessage" class="empty">
+            <span>📂</span>
+            <p>Aucun signalement enregistré.</p>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    SECURITÉ+ © 2026 | Plateforme de signalement des incidents sécuritaires
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
